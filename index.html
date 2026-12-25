@@ -3,153 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MY SERVER // FiveM</title>
+  <title>MY SERVER // CONSOLE</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0e12;
-      --panel: rgba(16, 21, 28, 0.88);
-      --border: rgba(0, 255, 163, 0.25);
-      --accent: #00ffa3;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --danger: #ff5f56;
+      --red: #e8452c;
+      --red-bright: #ff7a45;
+      --red-glow: rgba(232, 69, 44, 0.36);
+      --green: #38e58d;
+      --bg: #08090c;
+      --text: #f6f7fa;
+      --muted: #8b92a3;
+      --line: #22242c;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 0%, rgba(0, 255, 163, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 100%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(ellipse 80% 30% at 50% 0%, rgba(232, 69, 44, 0.16), transparent 70%),
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 0.9px, transparent 0.9px),
         var(--bg);
+      background-size: 100% 100%, 8px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
-    .card {
+
+    @keyframes lbCarbonIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+        box-shadow: 0 0 0 1px rgba(255, 92, 56, 0.72), 0 0 36px rgba(232, 69, 44, 0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .window {
       width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-width: 428px;
+      border-radius: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.042) 0.9px, transparent 0.9px),
+        radial-gradient(circle at 4px 4px, rgba(255, 255, 255, 0.025) 0.9px, transparent 0.9px),
+        radial-gradient(ellipse 96% 26% at 50% 0%, rgba(232, 69, 44, 0.22) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(32, 33, 39, 0.98) 0%, rgba(16, 17, 21, 0.98) 40%, rgba(10, 11, 14, 0.99) 100%);
+      background-size: 6px 6px, 6px 6px, 100% 100%, 100% 100%;
+      border: 1px solid #050507;
+      outline: 1px solid rgba(255, 96, 62, 0.28);
+      outline-offset: -2px;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(232, 69, 44, 0.18),
+        inset 0 1px 0 rgba(255, 210, 195, 0.16);
+      animation: lbCarbonIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .header {
+
+    .accent-bar {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, #24090a 0%, #d93829 22%, #ff8a47 50%, #d93829 78%, #24090a 100%);
+      box-shadow: 0 0 14px rgba(255, 92, 56, 0.78);
+    }
+
+    .titlebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+      padding: 9px 12px;
+      background:
+        radial-gradient(ellipse 68% 100% at 50% 0%, rgba(255, 110, 74, 0.16) 0%, transparent 72%),
+        linear-gradient(180deg, #2b2d34 0%, #191a20 49%, #0e0f13 50%, #17181d 100%);
+      border-bottom: 1px solid #050507;
     }
-    .title { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
-    .badge {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 255, 163, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(0, 255, 163, 0.35);
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
-    .badge.offline {
-      background: rgba(255, 95, 86, 0.12);
-      color: var(--danger);
-      border-color: rgba(255, 95, 86, 0.35);
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
-    .stat-value { font-size: 15px; font-weight: 700; }
-    .cmd-box {
-      background: #06080b;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 14px;
-      word-break: break-all;
-    }
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-family: inherit;
+
+    .title-prompt {
+      color: var(--red-bright);
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-      margin-bottom: 8px;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #05110c; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.07);
+
+    .title-txt {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 0;
+      text-shadow: 0 0 10px rgba(232, 69, 44, 0.42);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
     }
-    .note {
-      margin-top: 14px;
-      font-size: 11px;
-      line-height: 1.5;
+
+    .title-badge {
+      flex: none;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      color: #fff1ea;
+      background: linear-gradient(180deg, #b8291e 0%, #6e1510 100%);
+      border: 1px solid var(--red-bright);
+      box-shadow: 0 0 10px rgba(255, 86, 48, 0.4), inset 0 1px 0 rgba(255, 210, 185, 0.3);
+      text-transform: uppercase;
+    }
+
+    .title-badge.online {
+      color: #e9fff3;
+      background: linear-gradient(180deg, #1b7d4c 0%, #0e4a2c 100%);
+      border-color: var(--green);
+      box-shadow: 0 0 10px rgba(56, 229, 141, 0.32), inset 0 1px 0 rgba(210, 255, 232, 0.28);
+    }
+
+    .body {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .list-wrap {
+      padding: 6px;
+      border-radius: 5px;
+      background: rgba(8, 9, 12, 0.82);
+      border: 1px solid #24262f;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .row {
+      height: 31px;
+      padding: 0 9px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      background: linear-gradient(180deg, #262830 0%, #17181e 52%, #111216 100%);
+      border: 1px solid var(--line);
+      border-left: 3px solid #484d5c;
+    }
+
+    .row.alt {
+      background: linear-gradient(180deg, #2a2c34 0%, #1a1b22 52%, #131419 100%);
+    }
+
+    .row.active {
+      border-color: var(--red-bright);
+      border-top-color: #ff9c7a;
+      border-left: 4px solid #ff8a47;
+      background: linear-gradient(135deg, rgba(132, 30, 22, 0.94) 0%, rgba(56, 15, 14, 0.96) 58%, rgba(28, 10, 12, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 215, 195, 0.3),
+        inset 0 -8px 14px rgba(232, 69, 44, 0.28),
+        0 0 12px rgba(232, 69, 44, 0.28);
+    }
+
+    .row-key {
       color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 12px;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
-    .note b { color: var(--text); }
+
+    .row.active .row-key {
+      color: #ffd5c2;
+    }
+
+    .row-val {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(8, 9, 12, 0.72);
+      border: 1px solid #2b2e3a;
+    }
+
+    .row.active .row-val {
+      color: #fff2eb;
+      background: rgba(24, 10, 10, 0.85);
+      border-color: var(--red-bright);
+      box-shadow: 0 0 8px rgba(232, 69, 44, 0.36);
+    }
+
+    .slots-bar {
+      height: 5px;
+      border-radius: 2px;
+      background: #14161c;
+      border: 1px solid #252833;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .slots-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8291e 0%, #e8452c 55%, #ff8a47 100%);
+      box-shadow: 0 0 8px rgba(255, 92, 56, 0.65);
+      transition: width 0.35s ease;
+    }
+
+    .console-box {
+      padding: 9px 10px;
+      border-radius: 4px;
+      background: #06070a;
+      border: 1px solid #232630;
+      border-left: 3px solid var(--red);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #ffb89e;
+      word-break: break-all;
+    }
+
+    .console-box .dim {
+      color: #62697a;
+    }
+
+    .console-box .cmd {
+      color: #f6f7fa;
+      font-weight: 700;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 12px;
+      vertical-align: -2px;
+      margin-left: 3px;
+      background: var(--red-bright);
+      box-shadow: 0 0 6px var(--red-bright);
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn {
+      height: 33px;
+      border-radius: 4px;
+      border: 1px solid #2b2e3a;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.12s ease;
+      text-transform: uppercase;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary {
+      border-color: #8f1d14;
+      border-top-color: var(--red-bright);
+      background: linear-gradient(180deg, #c93322 0%, #8f1d14 55%, #5e110c 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 215, 195, 0.34), 0 0 12px rgba(232, 69, 44, 0.32);
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: linear-gradient(180deg, #272932 0%, #17181f 55%, #101116 100%);
+      border-top-color: #464b5b;
+      color: #e6e9f0;
+    }
+
+    .btn-exit {
+      border-color: #4d1b20;
+      border-top-color: #ef4444;
+      background: linear-gradient(180deg, #3c1c20 0%, #241013 55%, #1a0b0d 100%);
+      color: #fecaca;
+    }
+
+    .guide {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: #07080b;
+      border: 1px solid #24262f;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .guide.open {
+      display: block;
+    }
+
+    .guide b {
+      color: var(--text);
+    }
+
+    .guide .step {
+      color: var(--red-bright);
+      font-weight: 700;
+    }
+
+    .footer {
+      margin: 0 10px 8px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      background: #08090c;
+      border: 1px solid #22242d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+    }
+
+    .footer-badge {
+      color: #ffb89e;
+      background: rgba(232, 69, 44, 0.16);
+      border: 1px solid rgba(232, 69, 44, 0.42);
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-weight: 700;
+    }
+
+    .hazard-bar {
+      height: 3px;
+      width: 100%;
+      background: repeating-linear-gradient(-55deg, #e8452c 0px, #e8452c 6px, #121215 6px, #121215 12px);
+      opacity: 0.92;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <div class="title">MY SERVER // FIVEM</div>
-      <div class="badge" id="statusBadge">● ONLINE</div>
-    </div>
+  <div class="window">
+    <div class="accent-bar"></div>
 
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-label">Онлайн</div>
-        <div class="stat-value" id="playersValue">0 / 48</div>
+    <div class="titlebar">
+      <div class="title-left">
+        <span class="title-prompt">&gt;_</span>
+        <div class="title-txt" id="serverTitle">MY SERVER // FIVEM</div>
       </div>
-      <div class="stat">
-        <div class="stat-label">Порт</div>
-        <div class="stat-value">30120</div>
+      <div class="title-badge online" id="statusBadge">● ONLINE</div>
+    </div>
+
+    <div class="body">
+      <div class="list-wrap">
+        <div class="row active">
+          <span class="row-key">[01] Игроки / слоты</span>
+          <span class="row-val" id="playersValue">0 / 48</span>
+        </div>
+        <div class="slots-bar">
+          <div class="slots-fill" id="slotsFill"></div>
+        </div>
+        <div class="row alt">
+          <span class="row-key">[02] IP адрес</span>
+          <span class="row-val" id="hostValue">45.136.205.124</span>
+        </div>
+        <div class="row">
+          <span class="row-key">[03] Порт</span>
+          <span class="row-val" id="portValue">30120</span>
+        </div>
+        <div class="row alt">
+          <span class="row-key">[04] Протокол</span>
+          <span class="row-val">FIVEM // F8</span>
+        </div>
+      </div>
+
+      <div class="console-box">
+        <div class="dim"># fivem console :: quick connect</div>
+        <div>$&nbsp;<span class="cmd" id="cmdText">connect 45.136.205.124:30120</span><span class="cursor"></span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="copyBtn">[F8] Скопировать connect</button>
+        <div class="btn-row">
+          <button class="btn btn-dark" id="fivemBtn">Скачать FiveM</button>
+          <button class="btn btn-exit" id="guideBtn">Инструкция</button>
+        </div>
+      </div>
+
+      <div class="guide" id="guideBox">
+        <span class="step">01</span> Нужна <b>лицензия GTA V</b> (Steam / Epic / Rockstar)<br />
+        <span class="step">02</span> Скачай и запусти клиент <b>FiveM</b><br />
+        <span class="step">03</span> Нажми <b>F8</b> → вставь команду → <b>Enter</b>
       </div>
     </div>
 
-    <div class="cmd-box" id="cmdText">connect 45.136.205.124:30120</div>
-
-    <button class="btn btn-primary" id="copyBtn">📋 Скопировать IP для F8</button>
-
-    <div class="btn-row">
-      <button class="btn btn-secondary" id="fivemBtn">⬇️ FiveM</button>
-      <button class="btn btn-secondary" id="guideBtn">❓ Инструкция</button>
+    <div class="footer">
+      <span>TERM :: CARBON-RED</span>
+      <span class="footer-badge" id="footerBadge">F8 READY</span>
     </div>
 
-    <div class="note" id="guideBox" style="display: none;">
-      <b>Как зайти:</b><br />
-      1. Нужна <b>лицензия GTA V</b> (Steam / Epic Games / Rockstar).<br />
-      2. Скачай и установи FiveM.<br />
-      3. Открой FiveM → нажми <b>F8</b> → вставь команду выше → Enter.
-    </div>
+    <div class="hazard-bar"></div>
   </div>
 
   <script>
@@ -159,13 +442,49 @@
       tg.expand();
     }
 
-    const CONNECT_CMD = "connect 45.136.205.124:30120";
+    const params = new URLSearchParams(window.location.search);
+    const serverName = params.get("name") || "MY SERVER";
+    const serverHost = params.get("host") || "45.136.205.124:30120";
+    const onlineCount = Math.max(0, parseInt(params.get("online") || "0", 10) || 0);
+    const maxClients = Math.max(1, parseInt(params.get("max") || "48", 10) || 48);
+    const serverStatus = (params.get("status") || "online").toLowerCase();
+
+    const [hostOnly, portPart] = serverHost.includes(":") ? serverHost.split(":") : [serverHost, "30120"];
+    const CONNECT_CMD = `connect ${serverHost}`;
+
+    document.title = `${serverName} // CONSOLE`;
+    document.getElementById("serverTitle").textContent = `${serverName} // FIVEM`;
+    document.getElementById("playersValue").textContent = `${onlineCount} / ${maxClients}`;
+    document.getElementById("hostValue").textContent = hostOnly;
+    document.getElementById("portValue").textContent = portPart || "30120";
+    document.getElementById("cmdText").textContent = CONNECT_CMD;
+
+    const fillPct = Math.min(100, Math.round((onlineCount / maxClients) * 100));
+    document.getElementById("slotsFill").style.width = `${fillPct}%`;
+
+    const statusBadge = document.getElementById("statusBadge");
+    const footerBadge = document.getElementById("footerBadge");
+    if (serverStatus === "offline") {
+      statusBadge.textContent = "● OFFLINE";
+      statusBadge.classList.remove("online");
+      footerBadge.textContent = "OFFLINE";
+    } else {
+      statusBadge.textContent = "● ONLINE";
+      statusBadge.classList.add("online");
+      footerBadge.textContent = "F8 READY";
+    }
+
+    const haptic = (type) => {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
+    };
+
     const copyBtn = document.getElementById("copyBtn");
     const guideBtn = document.getElementById("guideBtn");
     const guideBox = document.getElementById("guideBox");
     const fivemBtn = document.getElementById("fivemBtn");
 
     copyBtn.addEventListener("click", async () => {
+      haptic("medium");
       try {
         await navigator.clipboard.writeText(CONNECT_CMD);
       } catch {
@@ -176,15 +495,21 @@
         document.execCommand("copy");
         ta.remove();
       }
-      copyBtn.textContent = "✅ Скопировано!";
-      setTimeout(() => (copyBtn.textContent = "📋 Скопировать IP для F8"), 1600);
+      copyBtn.textContent = "[OK] Скопировано в буфер";
+      footerBadge.textContent = "COPIED";
+      setTimeout(() => {
+        copyBtn.textContent = "[F8] Скопировать connect";
+        footerBadge.textContent = serverStatus === "offline" ? "OFFLINE" : "F8 READY";
+      }, 1500);
     });
 
     guideBtn.addEventListener("click", () => {
-      guideBox.style.display = guideBox.style.display === "none" ? "block" : "none";
+      haptic("light");
+      guideBox.classList.toggle("open");
     });
 
     fivemBtn.addEventListener("click", () => {
+      haptic("light");
       const url = "https://fivem.net/";
       if (tg && tg.openLink) tg.openLink(url);
       else window.open(url, "_blank");
