@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MY SERVER // CONSOLE</title>
+  <title>north_west</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --red: #e8452c;
-      --red-bright: #ff7a45;
-      --red-glow: rgba(232, 69, 44, 0.36);
-      --green: #38e58d;
-      --bg: #08090c;
-      --text: #f6f7fa;
-      --muted: #8b92a3;
-      --line: #22242c;
+      --accent: #4aa8e0;
+      --accent-bright: #8ad8ff;
+      --accent-glow: rgba(74, 168, 224, 0.25);
+      --green: #22c55e;
+      --red: #ef4444;
+      --bg: #000000;
+      --panel: #05080c;
+      --row-bg: #080c12;
+      --row-alt: #0a1017;
+      --text: #b8e4ff;
+      --text-bright: #e6f6ff;
+      --muted: #5f8aa6;
+      --line: #172330;
     }
 
     * {
@@ -29,11 +34,7 @@
       overflow: hidden;
       font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
       color: var(--text);
-      background:
-        radial-gradient(ellipse 80% 30% at 50% 0%, rgba(232, 69, 44, 0.16), transparent 70%),
-        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 0.9px, transparent 0.9px),
-        var(--bg);
-      background-size: 100% 100%, 8px 8px;
+      background: #0d131b;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -44,7 +45,7 @@
       0% {
         opacity: 0;
         transform: translateY(10px) scale(0.985);
-        box-shadow: 0 0 0 1px rgba(255, 92, 56, 0.72), 0 0 36px rgba(232, 69, 44, 0.5);
+        box-shadow: 0 0 0 1px rgba(74, 168, 224, 0.5), 0 0 24px rgba(74, 168, 224, 0.25);
       }
       100% {
         opacity: 1;
@@ -62,27 +63,19 @@
       max-width: 428px;
       border-radius: 6px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.042) 0.9px, transparent 0.9px),
-        radial-gradient(circle at 4px 4px, rgba(255, 255, 255, 0.025) 0.9px, transparent 0.9px),
-        radial-gradient(ellipse 96% 26% at 50% 0%, rgba(232, 69, 44, 0.22) 0%, transparent 72%),
-        linear-gradient(180deg, rgba(32, 33, 39, 0.98) 0%, rgba(16, 17, 21, 0.98) 40%, rgba(10, 11, 14, 0.99) 100%);
-      background-size: 6px 6px, 6px 6px, 100% 100%, 100% 100%;
-      border: 1px solid #050507;
-      outline: 1px solid rgba(255, 96, 62, 0.28);
-      outline-offset: -2px;
+      background: var(--bg);
+      border: 1px solid var(--line);
       box-shadow:
-        0 24px 64px rgba(0, 0, 0, 0.88),
-        0 0 28px rgba(232, 69, 44, 0.18),
-        inset 0 1px 0 rgba(255, 210, 195, 0.16);
+        0 20px 50px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(74, 168, 224, 0.08);
       animation: lbCarbonIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .accent-bar {
       height: 2px;
       width: 100%;
-      background: linear-gradient(90deg, #24090a 0%, #d93829 22%, #ff8a47 50%, #d93829 78%, #24090a 100%);
-      box-shadow: 0 0 14px rgba(255, 92, 56, 0.78);
+      background: linear-gradient(90deg, #000000 0%, #2b6f99 25%, #8ad8ff 50%, #2b6f99 75%, #000000 100%);
+      box-shadow: 0 0 10px rgba(138, 216, 255, 0.45);
     }
 
     .titlebar {
@@ -91,10 +84,8 @@
       justify-content: space-between;
       gap: 8px;
       padding: 9px 12px;
-      background:
-        radial-gradient(ellipse 68% 100% at 50% 0%, rgba(255, 110, 74, 0.16) 0%, transparent 72%),
-        linear-gradient(180deg, #2b2d34 0%, #191a20 49%, #0e0f13 50%, #17181d 100%);
-      border-bottom: 1px solid #050507;
+      background: #0a1520;
+      border-bottom: 1px solid var(--line);
     }
 
     .title-left {
@@ -105,7 +96,7 @@
     }
 
     .title-prompt {
-      color: var(--red-bright);
+      color: var(--accent-bright);
       font-size: 13px;
       font-weight: 700;
     }
@@ -114,8 +105,7 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 1.1px;
-      color: var(--text);
-      text-shadow: 0 0 10px rgba(232, 69, 44, 0.42);
+      color: var(--text-bright);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -128,18 +118,16 @@
       letter-spacing: 0.7px;
       padding: 3px 8px;
       border-radius: 3px;
-      color: #fff1ea;
-      background: linear-gradient(180deg, #b8291e 0%, #6e1510 100%);
-      border: 1px solid var(--red-bright);
-      box-shadow: 0 0 10px rgba(255, 86, 48, 0.4), inset 0 1px 0 rgba(255, 210, 185, 0.3);
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--red);
       text-transform: uppercase;
     }
 
     .title-badge.online {
-      color: #e9fff3;
-      background: linear-gradient(180deg, #1b7d4c 0%, #0e4a2c 100%);
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.14);
       border-color: var(--green);
-      box-shadow: 0 0 10px rgba(56, 229, 141, 0.32), inset 0 1px 0 rgba(210, 255, 232, 0.28);
     }
 
     .body {
@@ -152,8 +140,8 @@
     .list-wrap {
       padding: 6px;
       border-radius: 5px;
-      background: rgba(8, 9, 12, 0.82);
-      border: 1px solid #24262f;
+      background: var(--panel);
+      border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -168,24 +156,19 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 11.5px;
-      background: linear-gradient(180deg, #262830 0%, #17181e 52%, #111216 100%);
+      background: var(--row-bg);
       border: 1px solid var(--line);
-      border-left: 3px solid #484d5c;
+      border-left: 3px solid #2b4459;
     }
 
     .row.alt {
-      background: linear-gradient(180deg, #2a2c34 0%, #1a1b22 52%, #131419 100%);
+      background: var(--row-alt);
     }
 
     .row.active {
-      border-color: var(--red-bright);
-      border-top-color: #ff9c7a;
-      border-left: 4px solid #ff8a47;
-      background: linear-gradient(135deg, rgba(132, 30, 22, 0.94) 0%, rgba(56, 15, 14, 0.96) 58%, rgba(28, 10, 12, 0.98) 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 215, 195, 0.3),
-        inset 0 -8px 14px rgba(232, 69, 44, 0.28),
-        0 0 12px rgba(232, 69, 44, 0.28);
+      border-color: var(--accent);
+      border-left: 4px solid var(--accent-bright);
+      background: rgba(74, 168, 224, 0.1);
     }
 
     .row-key {
@@ -196,7 +179,7 @@
     }
 
     .row.active .row-key {
-      color: #ffd5c2;
+      color: var(--text);
     }
 
     .row-val {
@@ -205,22 +188,21 @@
       font-size: 11.5px;
       padding: 2px 7px;
       border-radius: 3px;
-      background: rgba(8, 9, 12, 0.72);
-      border: 1px solid #2b2e3a;
+      background: #000000;
+      border: 1px solid var(--line);
     }
 
     .row.active .row-val {
-      color: #fff2eb;
-      background: rgba(24, 10, 10, 0.85);
-      border-color: var(--red-bright);
-      box-shadow: 0 0 8px rgba(232, 69, 44, 0.36);
+      color: var(--accent-bright);
+      background: #000000;
+      border-color: var(--accent);
     }
 
     .slots-bar {
       height: 5px;
       border-radius: 2px;
-      background: #14161c;
-      border: 1px solid #252833;
+      background: #05080c;
+      border: 1px solid var(--line);
       overflow: hidden;
       margin-top: 2px;
     }
@@ -228,29 +210,28 @@
     .slots-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #b8291e 0%, #e8452c 55%, #ff8a47 100%);
-      box-shadow: 0 0 8px rgba(255, 92, 56, 0.65);
+      background: linear-gradient(90deg, #2b6f99 0%, #4aa8e0 55%, #8ad8ff 100%);
       transition: width 0.35s ease;
     }
 
     .console-box {
       padding: 9px 10px;
       border-radius: 4px;
-      background: #06070a;
-      border: 1px solid #232630;
-      border-left: 3px solid var(--red);
+      background: #000000;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
       font-size: 11.5px;
       line-height: 1.45;
-      color: #ffb89e;
+      color: var(--text);
       word-break: break-all;
     }
 
     .console-box .dim {
-      color: #62697a;
+      color: var(--muted);
     }
 
     .console-box .cmd {
-      color: #f6f7fa;
+      color: var(--text-bright);
       font-weight: 700;
     }
 
@@ -260,8 +241,7 @@
       height: 12px;
       vertical-align: -2px;
       margin-left: 3px;
-      background: var(--red-bright);
-      box-shadow: 0 0 6px var(--red-bright);
+      background: var(--accent-bright);
       animation: blink 1s steps(1, end) infinite;
     }
 
@@ -296,32 +276,29 @@
     }
 
     .btn-primary {
-      border-color: #8f1d14;
-      border-top-color: var(--red-bright);
-      background: linear-gradient(180deg, #c93322 0%, #8f1d14 55%, #5e110c 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 215, 195, 0.34), 0 0 12px rgba(232, 69, 44, 0.32);
-      color: #ffffff;
+      border-color: var(--accent);
+      background: rgba(74, 168, 224, 0.16);
+      color: var(--text-bright);
     }
 
     .btn-dark {
-      background: linear-gradient(180deg, #272932 0%, #17181f 55%, #101116 100%);
-      border-top-color: #464b5b;
-      color: #e6e9f0;
+      background: var(--row-bg);
+      border-color: var(--line);
+      color: var(--text);
     }
 
     .btn-exit {
-      border-color: #4d1b20;
-      border-top-color: #ef4444;
-      background: linear-gradient(180deg, #3c1c20 0%, #241013 55%, #1a0b0d 100%);
-      color: #fecaca;
+      background: var(--row-bg);
+      border-color: var(--line);
+      color: var(--text);
     }
 
     .guide {
       display: none;
       padding: 8px 10px;
       border-radius: 4px;
-      background: #07080b;
-      border: 1px solid #24262f;
+      background: #000000;
+      border: 1px solid var(--line);
       font-size: 11px;
       line-height: 1.55;
       color: var(--muted);
@@ -332,11 +309,11 @@
     }
 
     .guide b {
-      color: var(--text);
+      color: var(--text-bright);
     }
 
     .guide .step {
-      color: var(--red-bright);
+      color: var(--accent-bright);
       font-weight: 700;
     }
 
@@ -344,8 +321,8 @@
       margin: 0 10px 8px;
       padding: 6px 8px;
       border-radius: 4px;
-      background: #08090c;
-      border: 1px solid #22242d;
+      background: var(--panel);
+      border: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -355,19 +332,19 @@
     }
 
     .footer-badge {
-      color: #ffb89e;
-      background: rgba(232, 69, 44, 0.16);
-      border: 1px solid rgba(232, 69, 44, 0.42);
+      color: var(--accent-bright);
+      background: rgba(74, 168, 224, 0.12);
+      border: 1px solid rgba(74, 168, 224, 0.35);
       border-radius: 3px;
       padding: 1px 6px;
       font-weight: 700;
     }
 
     .hazard-bar {
-      height: 3px;
+      height: 2px;
       width: 100%;
-      background: repeating-linear-gradient(-55deg, #e8452c 0px, #e8452c 6px, #121215 6px, #121215 12px);
-      opacity: 0.92;
+      background: linear-gradient(90deg, #000000 0%, #2b6f99 50%, #000000 100%);
+      opacity: 0.7;
     }
   </style>
 </head>
@@ -427,7 +404,7 @@
     </div>
 
     <div class="footer">
-      <span>TERM :: CARBON-RED</span>
+      <span>TERM :: CONSOLE</span>
       <span class="footer-badge" id="footerBadge">F8 READY</span>
     </div>
 
