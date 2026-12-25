@@ -119,7 +119,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      text-transform: uppercase;
     }
 
     .title-badge {
@@ -452,8 +451,8 @@
     const [hostOnly, portPart] = serverHost.includes(":") ? serverHost.split(":") : [serverHost, "30120"];
     const CONNECT_CMD = `connect ${serverHost}`;
 
-    document.title = `${serverName} // CONSOLE`;
-    document.getElementById("serverTitle").textContent = `${serverName} // FIVEM`;
+    document.title = "north_west";
+    document.getElementById("serverTitle").textContent = "north_west";
     document.getElementById("playersValue").textContent = `${onlineCount} / ${maxClients}`;
     document.getElementById("hostValue").textContent = hostOnly;
     document.getElementById("portValue").textContent = portPart || "30120";
