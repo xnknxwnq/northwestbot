@@ -322,93 +322,118 @@
       opacity: 0.7;
     }
 
-    /* Console video modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+    /* Hover preview popover for overview button */
+    .overview-wrap {
+      position: relative;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-window {
+    .overview-wrap .btn {
       width: 100%;
-      max-width: 760px;
+    }
+
+    .yt-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 280px;
       border-radius: 6px;
       overflow: hidden;
       background: #000000;
-      border: 1px solid #ffffff;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95);
-      animation: consoleIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--text-bright);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.92);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      pointer-events: none;
+      z-index: 50;
     }
 
-    .modal-close {
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 3px;
-      border: 1px solid var(--line-strong);
-      background: #000000;
-      color: var(--text-bright);
-      font-family: inherit;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      text-transform: uppercase;
+    .overview-wrap:hover .yt-popover,
+    .overview-wrap:focus-within .yt-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
-    .modal-close:hover {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-    }
-
-    .video-stage {
-      padding: 10px;
-      background: #050505;
-    }
-
-    .video-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .video-frame video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      background: #000000;
-    }
-
-    .modal-status {
-      padding: 7px 10px;
-      border-top: 1px solid var(--line);
-      background: #0a0a0a;
+    .yt-popover-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.5px;
+      padding: 5px 8px;
+      background: #0d0d0d;
+      border-bottom: 1px solid var(--line);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text-bright);
+      text-transform: uppercase;
     }
 
-    .modal-status strong {
-      color: var(--text-bright);
+    .yt-popover-head span:last-child {
+      color: var(--muted);
+    }
+
+    .yt-thumb-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .yt-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+
+    .yt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.16s ease, transform 0.2s ease;
+    }
+
+    .yt-thumb-link:hover .yt-thumb img {
+      filter: grayscale(0%) contrast(1.05);
+      transform: scale(1.03);
+    }
+
+    .yt-play-badge {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .yt-play-badge span {
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid #ffffff;
+      background: rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .yt-popover-link {
+      padding: 6px 8px;
+      border-top: 1px solid var(--line);
+      background: #0a0a0a;
+      font-size: 9.5px;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.35;
+    }
+
+    .yt-popover-link .dim {
+      color: var(--muted);
     }
   </style>
 </head>
@@ -456,7 +481,25 @@
         <button class="btn btn-primary" id="copyBtn">[F8] Скопировать connect</button>
         <div class="btn-row">
           <button class="btn btn-dark" id="fivemBtn">Скачать FiveM</button>
-          <button class="btn btn-dark" id="overviewBtn">▶ Обзор</button>
+          <div class="overview-wrap">
+            <button class="btn btn-dark" id="overviewBtn" type="button">▶ Обзор</button>
+            <div class="yt-popover" role="tooltip">
+              <div class="yt-popover-head">
+                <span>&gt;_ youtube</span>
+                <span>VPN</span>
+              </div>
+              <a class="yt-thumb-link" id="overviewPreviewLink" href="https://www.youtube.com/watch?v=UDCCFbi2doI" target="_blank" rel="noopener noreferrer">
+                <div class="yt-thumb">
+                  <img src="https://img.youtube.com/vi/UDCCFbi2doI/hqdefault.jpg" alt="Превью обзора north_west" loading="lazy" />
+                  <div class="yt-play-badge"><span>▶ ОТКРЫТЬ</span></div>
+                </div>
+                <div class="yt-popover-link">
+                  <div class="dim"># click to open</div>
+                  https://www.youtube.com/watch?v=UDCCFbi2doI
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -467,32 +510,6 @@
     </div>
 
     <div class="hazard-bar"></div>
-  </div>
-
-  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="modal-window">
-      <div class="accent-bar"></div>
-      <div class="titlebar">
-        <div class="title-left">
-          <span class="title-prompt">&gt;_</span>
-          <div class="title-txt" id="videoModalTitle">north_west // обзор</div>
-        </div>
-        <button class="modal-close" id="closeModalBtn" type="button">[ESC] Закрыть</button>
-      </div>
-      <div class="video-stage">
-        <div class="video-frame">
-          <video id="overviewVideo" controls playsinline preload="metadata">
-            <source id="overviewVideoSource" src="north_west.mp4" type="video/mp4" />
-            Ваш браузер не поддерживает воспроизведение видео.
-          </video>
-        </div>
-      </div>
-      <div class="modal-status">
-        <span>$ play <strong>north_west.mp4</strong></span>
-        <span>ESC / КЛИК ВНЕ ОКНА</span>
-      </div>
-      <div class="hazard-bar"></div>
-    </div>
   </div>
 
   <script>
@@ -507,7 +524,7 @@
     const onlineCount = Math.max(0, parseInt(params.get("online") || "0", 10) || 0);
     const maxClients = Math.max(1, parseInt(params.get("max") || "48", 10) || 48);
     const serverStatus = (params.get("status") || "online").toLowerCase();
-    const customVideoUrl = params.get("video");
+    const OVERVIEW_URL = "https://www.youtube.com/watch?v=UDCCFbi2doI";
 
     const [hostOnly, portPart] = serverHost.includes(":") ? serverHost.split(":") : [serverHost, "30120"];
     const CONNECT_CMD = `connect ${serverHost}`;
@@ -540,16 +557,14 @@
 
     const copyBtn = document.getElementById("copyBtn");
     const overviewBtn = document.getElementById("overviewBtn");
+    const overviewPreviewLink = document.getElementById("overviewPreviewLink");
     const fivemBtn = document.getElementById("fivemBtn");
-    const videoModal = document.getElementById("videoModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const overviewVideo = document.getElementById("overviewVideo");
-    const overviewVideoSource = document.getElementById("overviewVideoSource");
 
-    if (customVideoUrl) {
-      overviewVideoSource.src = customVideoUrl;
-      overviewVideo.load();
-    }
+    const openExternal = (url) => {
+      haptic("light");
+      if (tg && tg.openLink) tg.openLink(url);
+      else window.open(url, "_blank", "noopener,noreferrer");
+    };
 
     copyBtn.addEventListener("click", async () => {
       haptic("medium");
@@ -571,39 +586,15 @@
       }, 1500);
     });
 
-    const openVideoModal = () => {
-      haptic("light");
-      videoModal.classList.add("open");
-      overviewVideo.play().catch(() => {});
-    };
-
-    const closeVideoModal = () => {
-      haptic("light");
-      overviewVideo.pause();
-      videoModal.classList.remove("open");
-    };
-
-    overviewBtn.addEventListener("click", openVideoModal);
-    closeModalBtn.addEventListener("click", closeVideoModal);
-
-    videoModal.addEventListener("click", (event) => {
-      if (event.target === videoModal) {
-        closeVideoModal();
+    overviewBtn.addEventListener("click", () => openExternal(OVERVIEW_URL));
+    overviewPreviewLink.addEventListener("click", (event) => {
+      if (tg && tg.openLink) {
+        event.preventDefault();
+        openExternal(OVERVIEW_URL);
       }
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && videoModal.classList.contains("open")) {
-        closeVideoModal();
-      }
-    });
-
-    fivemBtn.addEventListener("click", () => {
-      haptic("light");
-      const url = "https://fivem.net/";
-      if (tg && tg.openLink) tg.openLink(url);
-      else window.open(url, "_blank", "noopener,noreferrer");
-    });
+    fivemBtn.addEventListener("click", () => openExternal("https://fivem.net/"));
   </script>
 </body>
 </html>
