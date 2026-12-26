@@ -451,10 +451,11 @@
 
     <div class="body">
       <div class="list-wrap">
-        <div class="row active">
-          <span class="row-key">[01] Игроки / слоты</span>
-          <span class="row-val" id="playersValue">0 / 48</span>
-        </div>
+          <div class="row active">
+            <span class="row-key">[01] Игроки / слоты</span>
+            <span class="row-val" id="playersValue">0 / 48</span>
+          </div>
+
         <div class="slots-bar">
           <div class="slots-fill" id="slotsFill"></div>
         </div>
@@ -522,7 +523,7 @@
     const params = new URLSearchParams(window.location.search);
     const serverHost = params.get("host") || "45.136.205.124:30120";
     const onlineCount = Math.max(0, parseInt(params.get("online") || "0", 10) || 0);
-    const maxClients = Math.max(1, parseInt(params.get("max") || "48", 10) || 48);
+    const maxClients = Math.max(1, parseInt(params.get("max") || "100", 10) || 100);
     const serverStatus = (params.get("status") || "online").toLowerCase();
     const OVERVIEW_URL = "https://www.youtube.com/watch?v=UDCCFbi2doI";
 
